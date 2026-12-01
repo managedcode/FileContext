@@ -54,6 +54,11 @@ jobs:
       - name: Build
         run: dotnet build ManagedCode.FileContext.slnx --configuration Release --no-restore
 
+      - name: Install report PDF renderer
+        run: |
+          playwright=src/ManagedCode.FileContext/bin/Release/net10.0/.playwright
+          "$playwright/node/linux-x64/node" "$playwright/package/cli.js" install --with-deps --only-shell chromium
+
       - name: Test with coverage
         run: dotnet test tests/ManagedCode.FileContext.Tests/ManagedCode.FileContext.Tests.csproj --configuration Release --no-build /p:CollectCoverage=true
 

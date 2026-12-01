@@ -88,7 +88,15 @@ public sealed class DocumentCreationTests
         await Should.ThrowAsync<InvalidOperationException>(() => new FileContextService(store, options).Documents.CreateTextAsync("x.txt", "x"));
         options.EnableWriteTools = true;
         var tools = FileContextDocumentTools.Create(store, options);
-        tools.Count.ShouldBe(4);
+        tools.Select(static tool => tool.Name).ShouldBe(
+        [
+            FileContextToolNames.CreateText,
+            FileContextToolNames.CreateCsv,
+            FileContextToolNames.CreateWorkbook,
+            FileContextToolNames.CreatePdf,
+            FileContextToolNames.CreatePdfFromHtml,
+            FileContextToolNames.CreateChart
+        ]);
         tools.ShouldAllBe(tool => tool is ApprovalRequiredAIFunction);
         options.RequireWriteToolApproval = false;
         var text = FileContextDocumentTools.Create(store, options).Single(tool => string.Equals(tool.Name, FileContextToolNames.CreateText, StringComparison.Ordinal));

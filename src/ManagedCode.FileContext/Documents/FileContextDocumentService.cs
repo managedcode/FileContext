@@ -8,6 +8,11 @@ public sealed partial class FileContextDocumentService(ManagedCodeStorageFileSto
     public Task<FileContextCreatedFile> CreateTextAsync(string fileName, string text, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(text);
+        if (fileName.EndsWith(".html", StringComparison.OrdinalIgnoreCase))
+        {
+            return CreateHtmlAsync(fileName, text, cancellationToken);
+        }
+
         return CreateAsync(fileName, "text/plain; charset=utf-8", (limit, _) =>
         {
             if (limit != long.MaxValue)

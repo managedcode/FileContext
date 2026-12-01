@@ -18,7 +18,7 @@ public static class FileContextDocumentTools
             AIFunctionFactory.Create(service.CreateTextAsync, new AIFunctionFactoryOptions
             {
                 Name = FileContextToolNames.CreateText,
-                Description = "Create a new UTF-8 file in the scoped FileContext. Returns its unique relative path, media type and byte length. Existing files are never overwritten.",
+                Description = "Create a new UTF-8 file in the scoped FileContext. A .html document is sanitized for offline viewing. Returns its unique relative path, media type and byte length. Existing files are never overwritten.",
             }),
             AIFunctionFactory.Create(service.CreateCsvAsync, new AIFunctionFactoryOptions
             {
@@ -34,6 +34,16 @@ public static class FileContextDocumentTools
             {
                 Name = FileContextToolNames.CreatePdf,
                 Description = "Create a paginated PDF from an optional title and paragraphs with embedded Latin/Cyrillic font and line wrapping. Returns a new FileContext path.",
+            }),
+            AIFunctionFactory.Create(service.CreatePdfFromHtmlAsync, new AIFunctionFactoryOptions
+            {
+                Name = FileContextToolNames.CreatePdfFromHtml,
+                Description = "Print an offline HTML/CSS document to a Letter or A4 PDF. Allows inline SVG and embedded PNG images. Returns a new FileContext path.",
+            }),
+            AIFunctionFactory.Create(service.CreateChartAsync, new AIFunctionFactoryOptions
+            {
+                Name = FileContextToolNames.CreateChart,
+                Description = "Render a static chart from data and a spec. Returns scoped SVG and PNG file references.",
             }),
         ];
         return options.RequireWriteToolApproval

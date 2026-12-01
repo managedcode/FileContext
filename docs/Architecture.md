@@ -100,7 +100,7 @@ Hosts can configure bounds for large operations through `IOptions<FileContextOpt
 
 ## Generated documents
 
-`FileContextDocumentService` shares `ManagedCodeStorageFileStore` with standard navigation and bounded reads. It creates new UTF-8 text/CSV, XLSX workbooks, paginated PDF documents, and branded report PDF/HTML/chart PNG output under unique relative paths. Report rendering uses an embedded Noto Sans font and Skia, receives host-resolved image bytes, and never makes network requests. See [branded reports](Features/ReportRendering.md). `FileContextDocumentTools` supplies the same native functions to FileContextProvider or a host-owned tool registry.
+`FileContextDocumentService` shares `ManagedCodeStorageFileStore` with standard navigation and bounded reads. It creates new UTF-8 text/CSV, XLSX workbooks, paginated PDF documents, branded report PDF/HTML/chart PNG output, and offline HTML/CSS and static chart documents under unique relative paths. The rich-document path uses an HTML/CSS allowlist, isolated Chromium print mode, and Skia vector and raster drawing without network assets. Report rendering uses an embedded Noto Sans font and Skia, receives host-resolved image bytes, and never makes network requests. See [branded reports](Features/ReportRendering.md). `FileContextDocumentTools` supplies the same native functions to FileContextProvider or a host-owned tool registry.
 
 ```mermaid
 flowchart LR
