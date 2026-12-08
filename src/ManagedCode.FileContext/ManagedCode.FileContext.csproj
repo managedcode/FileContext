@@ -11,7 +11,7 @@
   <ItemGroup>
     <PackageReference Include="ManagedCode.MarkdownLd.Kb" />
     <PackageReference Include="HtmlSanitizer" />
-    <PackageReference Include="Microsoft.Playwright" />
+    <PackageReference Include="PdfPecker" />
     <PackageReference Include="DocumentFormat.OpenXml" />
     <PackageReference Include="PdfPig" />
     <PackageReference Include="PdfPig.Rendering.Skia" />

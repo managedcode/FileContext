@@ -10,7 +10,7 @@
   </ItemGroup>
   <ItemGroup>
     <PackageVersion Include="HtmlSanitizer" Version="11.0.74" />
-    <PackageVersion Include="Microsoft.Playwright" Version="1.65.1" />
+    <PackageVersion Include="PdfPecker" Version="1.26.0" />
     <PackageVersion Include="DocumentFormat.OpenXml" Version="3.5.1" />
     <PackageVersion Include="PdfPig" Version="0.1.16" />
     <PackageVersion Include="PdfPig.Rendering.Skia" Version="0.1.16.7" />

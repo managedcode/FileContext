@@ -93,6 +93,27 @@ public sealed class RichReportCreationTests
     }
 
     [Theory]
+    [InlineData("", 612, 68)]
+    [InlineData("@page { size: A4 landscape; margin: 18mm; }", 842, 51)]
+    public async Task Html_pdf_preserves_default_and_css_page_settings(string printCss, int width, int leftMargin)
+    {
+        await using var scope = await TestStorageScope.CreateAsync();
+        var options = new FileContextOptions { EnableWriteTools = true };
+        var store = new ManagedCodeStorageFileStore(scope.Storage, options);
+        var writer = new FileContextDocumentService(store, options);
+        var html = $"<style>body {{ margin: 0; }}{printCss}</style><p>Revenue</p>";
+
+        var result = await writer.CreatePdfFromHtmlAsync("revenue.pdf", html, new(LeftMillimeters: 24));
+        await using var pdf = await store.OpenReadAsync(result.Path);
+        using var document = PdfDocument.Open(pdf);
+
+        var page = document.GetPage(1);
+        Math.Abs(page.Width - width).ShouldBeLessThan(2);
+        page.Text.ShouldBe("Revenue");
+        Math.Abs(page.Letters[0].BoundingBox.Left - leftMargin).ShouldBeLessThan(3);
+    }
+
+    [Theory]
     [InlineData("line")]
     [InlineData("area")]
     [InlineData("sparkline")]
