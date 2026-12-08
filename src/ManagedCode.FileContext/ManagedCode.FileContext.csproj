@@ -11,6 +11,7 @@
   <ItemGroup>
     <PackageReference Include="ManagedCode.MarkdownLd.Kb" />
     <PackageReference Include="HtmlSanitizer" />
+    <PackageReference Include="ManagedCode.Storage.FileSystem" VersionOverride="10.1.20" />
     <PackageReference Include="PdfPecker" />
     <PackageReference Include="DocumentFormat.OpenXml" />
     <PackageReference Include="PdfPig" />
